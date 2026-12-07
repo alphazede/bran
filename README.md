@@ -35,6 +35,32 @@ ranked, with the reason attached.
 | Reports a miss | n/a | rarely | yes, explicitly |
 | Offline | yes | rarely | yes |
 
+### Search context benchmark
+
+In a development benchmark on 2026-11-19, BRAN brief mode returned **98.5% less
+median search output (about 65 times smaller)** than an unranked `git grep -l`
+search across 31 internal file-discovery questions.
+
+| Search mode | Median output (characters) | Median warm latency | Top-5 recall |
+|---|---:|---:|---:|
+| `git grep -l` (unranked) | 80,428 | 0.12 s | Not applicable |
+| BRAN 0.2.2 full query | 88,921 | 0.60 s | 12/31 (39%) |
+| BRAN brief query (advisor off) | 1,241 | 0.353 s | 23/31 (74%) |
+
+Compared with BRAN 0.2.2 full queries, brief mode reduced median output by
+98.6% and warm query latency by about 41%. It also improved top-5 recall from
+39% to 74%. The unranked `git grep -l` results contained the expected file for
+28 of the 31 questions and were faster to produce.
+
+These are historical, reported measurements on one internal repository, not
+an end-to-end model token or task completion benchmark. The grep baseline
+used the longest word of each question as a case-insensitive literal. The
+output-size reduction measures characters, not model tokens, and the baseline
+was `git grep`, not ripgrep. The question set and repository are private.
+To measure recall, latency and output size on your own repository, use
+[the recall check](tools/recall/recall_check.py). See [issue #60](https://github.com/alphazede/bran/issues/60)
+for the original search-output problem.
+
 ## What is new in 0.4.0
 
 - Brief search ranks the filename, enclosing path, body, and description as separate fields. An optional `.bran/descriptions.jsonl` supplies descriptions that BRAN checks against the current file bytes. [Brief ranking](docs/brief-ranking.md)
