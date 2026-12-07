@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Document the historical search context benchmark in the README, including the grep baseline and measurement limits. ([PR #79](https://github.com/alphazede/bran/pull/79))
+
 ## [0.4.0](https://github.com/alphazede/bran/releases/tag/bran-v0.4.0) - 2026-11-20
 
 ### Changed
